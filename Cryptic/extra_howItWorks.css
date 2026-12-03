@@ -1,0 +1,106 @@
+body {
+    overflow: hidden;
+}
+#showArea {
+    background: rgba(0, 0, 0, 0.8);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px;
+    max-height:100dvh;
+    box-sizing: border-box;
+}
+
+#showArea::-webkit-scrollbar {
+    background: rgb(0, 100, 0, 0.5);
+    width: 10px;
+}
+
+#showArea::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgb(0, 150, 0);
+}
+
+#showArea h1, h2, p {
+    margin: 0;
+}
+
+#showArea h1 {
+    font-size: 40px;
+}
+
+#showArea h2 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+#showArea p {
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.nomargin {
+    margin: 0 0 0 0 !important;
+}
+details, summary, ul{
+    margin: 0;
+}
+summary {
+    cursor: pointer;
+}
+
+table {
+    display: inline-block;
+    border-collapse: collapse;
+    margin: 15px 2.5px;
+}
+
+tr, td, th {
+    margin: none;
+    border: 1px solid white;
+    padding: 10px 5px;
+}
+
+td {
+    text-align: center;
+}
+
+.comparisonBlock {
+    display: flex;
+}
+
+.vsBlock {
+    padding: 5px;
+    font-size: xx-large;
+    background: black;
+    height: fit-content;
+    align-self: center;
+}
+
+.displayBlock {
+    padding: 5px;
+    background: black;
+    border: 1px solid white;
+    border-radius: 10px;
+    display: inline-block;
+    width: fit-content;
+}
+
+.displayBlock div {
+    border: 1px solid white;
+    padding: 2px;
+    height: 75px;
+    width: 250px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap:anywhere ;
+}
+
+img {
+    max-width: 25%;
+}
+
+@media (max-width: 800px) {
+    img {
+        max-width: 75%;
+    }
+}

@@ -1,0 +1,99 @@
+Build
+- Technical write up*
+
+FIX
+- scrolling on the "how it works" page
+
+
+
+Math 4 adding caps into keys
+52 ** 10
+
+4583812
+4m years 1ms
+vs
+4k
+
+45838123
+45m years 10ms
+vs
+44k
+
+*Assuming cipher text cannot be stripped
+
+
+
+"P@ssw0rd!!"
+debhc
+kshxmpnskxxglwvxieu0grwyiksjyelkqnptoyxzzyelstkzozpiavlroqocodddmrb!gtzfv!wopfj"ktqkx"wqimtPepnfs@nmnhzswliyasvkrugwzayfi0iiaymkkjionkchobqyhthrjltqyysznwlijrmcwtfdovcsl!nouel!ovotk"bzarm"knjxmPiqepl@wbsn
+
+
+"drastic"
+lziqwscacqisvzpzfskyuakskblpqssntvcsyrviisylswusljchjskhlyb-fnigj-pwucd-lpqgd-kgmsx-eikmyscetqd"kmvcudhpkzfrcbjxxacfvgpsxclphtertbxiyruebctwrkn"gxlmzsrhvensmgqypsrockasfoekisjkiosszfmlosmhxglsskezxszkgoss
+
+
+qcqrd
+!!!!!!!!!!!!!!!!!!!!"""""""""""drastic"""""""""""
+
+Both keys work
+"Shatter"
+kdeojjjrqw
+ckdeojjjrr
+!!!!!!!!!!!!!!!!!!!!#hbenyjfthadipft#wlhfvbo8twkybwx#mmpawuitfgpiooa#asgvrvr3jjbflrj#sskczhjedkzgcwc#eqqpyutekiqqzgl#deposxzfsxoiukf#rsnejsjsksndlnx#bqsjlqqxygphxug#dniwjouufqrdfdp#otrrlvx6atdcrir#tegcgwrruozygdb#fodtxnb4myavmgg#dtjlujz"yqkixtp#ybeuupq4vlzpolm#pnbtncx"fsinnsa#gpvbvrd7sczcffh#bhagvtkSpjhxraw#flnarcf5jzmaylh#owyumjphfodmyfx#oxqjwoh7umdqodr#mitxcivauhjojxz#pakdmbr5daukujc!!!!!!!!!!!!!!!!!!!!
+
+
+Rule based rules
+a - every tenth letter becomes !
+b - double the message
+c - first ten characters go to the end
+d - last ten characters go to the start
+e - add 20 characters of noise 5 characters in
+f - flip the message
+g - every third character becomes 7
+h - 5 characters of noise every 6 characters
+i - ten -'s in the middle
+j - add a random letter every other character
+k - add a random number every other character
+l - every second character is seperated and sent to the end
+m - every first character is seperated and sent to the end
+n - cut the phrase in two and braid them together
+o - every second letter becomes # and pushes other letters right
+p - add the 5th character 10 times at the end
+q - add the last character 5 times at the start
+r - add 10 !'s at the satrt and end
+s - add - every other letter
+t - add 5 # in the center
+u - flip the first half of the massage
+v - flip the last half of the message
+w - copy the first letter 10 times at the end
+x - copy the last letter 10 times at the start
+y - double every letter
+z - tripple every letter
+
+Blender rules
+a - add a random character of noise every even character
+b - add a random character of noise every odd character
+c - a random character of noise replaces every fifth character
+d - every first character is separated and sent to the end
+e - every second character is separated and sent to the end
+f - flip the message
+g - flip the first half of the message
+h - flip the second half of the message
+i - split the message in two and braid the last into the first
+j - split the message in two and braid the first into the last
+k - split the message in two and flip the strings
+l - create a number of characters of noise corresponding to the index of the next number in the key at the start
+m - create a number of characters of noise corresponding to the index of the next number in the key at the end
+n - create a number of characters of noise corresponding to the index of the previous number in the key at the start
+o - create a number of characters of noise corresponding to the index of the previous number in the key at the end
+p - every third character is sent to the end and flipped
+q - every third character is sent to the start and flipped 
+r - every second character is separated flipped and returned
+s - every first character is separated flipped and returned
+t - switch the first and last character
+u - switch the first two and last two characters
+v - switch the first two and last two characters and flip them
+w - bring the first third to the end or last third to the start based on if the keys cumulative number is even or odd 
+x - bookend the center character with one character of noise
+y - bookend the massage with one character of noise
+z - add a character of noise one character in and one character before the end

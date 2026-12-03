@@ -1,0 +1,82 @@
+<form action="" id="dataForm">
+        <fieldset>
+            <legend>Identification</legend>
+            <p>
+                Fist Name:
+                <input type="text" name="firstName" placeholder="Jeff" id="namwe1">
+            </p>
+            <p>
+                Last Name:
+                <input type="text" name="lastName" placeholder="Jhonson" id="ln">
+            </p>
+            <p>
+                Age Name:
+                <input type="number" name="age" placeholder="55" id="ag">
+            </p>
+        </fieldset>
+        <fieldset>
+            <legend>Requested Data</legend>
+            <p>
+                Sleeping Hours: <br>
+                20:00 - 4:00
+                <input type="radio" name="sleepingHours" value="Late Night" checked> <br>
+                4:00 - 12:00
+                <input type="radio" name="sleepingHours" value="Mornign"> <br>
+                12:00 - 8:00
+                <input type="radio" name="sleepingHours" value="Noon"> <br>
+                8:00 - 16:00
+                <input type="radio" name="sleepingHours" value="Afternoon"> <br>
+            </p>
+            <p>
+                Crepes?
+                <input type="checkbox" name="crepes" value="yes" checked>
+            </p>
+            <p>
+                Prefered Pet:
+                <select name="animal">
+                    <optgroup label="Mammals">
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                        <option value="Rabbit" selected>Rabbit</option>
+                        <option value="Hamster">Hamster</option>
+                        <option value="Mouse">Mouse</option>
+                        <option value="Ferret">Ferret</option>
+                    </optgroup>
+                    <optgroup label="Birds">
+                        <option value="Budgie">Budgie</option>
+                        <option value="Canari">Canari</option>
+                        <option value="Lovebird">Lovebird</option>
+                    </optgroup>
+                    <optgroup label="Reptiles">
+                        <option value="Snake">Snake</option>
+                        <option value="Bearded Dragon">Bearded Dragon</option>
+                        <option value="Leopard Gecko">Leopard Gecko</option>
+                    </optgroup>
+                    <optgroup label="Aquatic">
+                        <option value="Goldfish">Goldfish</option>
+                        <option value="Betta Fish">Betta Fish</option>
+                        <option value="Guppies">Guppies</option>
+                        <option value="Turtle">Turtle</option>
+                        <option value="Frog">Frog</option>
+                    </optgroup>
+                </select>
+            </p>
+            <p>
+                Movie Recomendation:
+                <input list="movieRects" id="movi" name="movie" placeholder="Star Voreseay">
+                <datalist id="movieRects">
+                    <option value="Treasure Planet">
+                    <option value="Saw">
+                    <option value="The Mist">
+                </datalist>
+            </p>
+            <p>
+                Most contrivercial political opinion: <br>
+                <textarea name="opinion" id="opinion" placeholder="Denouncing pinapple on pizza should be punishable by exile." cols="30" rows="3"></textarea>
+            </p>
+        </fieldset>
+
+        <button id="submitForm" type="submit">Submit</button>
+        <button id="popData">Quick Population</button>
+    </form>
+    

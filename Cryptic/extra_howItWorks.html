@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptic - Documentation</title>
+    <script type="module" src="background.js"></script>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="extra_howItWorks.css">
+    <link rel="icon" href="img/Icon.ico">
+    <script>
+        window.addEventListener('load', () => {
+            fixShowThingyHeight()
+        })
+        window.addEventListener('resize', () => {
+            fixShowThingyHeight()
+        })
+        function fixShowThingyHeight() {
+            const x = document.getElementById('navBar').getBoundingClientRect().height
+            document.getElementById('showArea').style.height = `calc(100dvh - ${x}px)`
+        }
+    </script>
+</head>
+<body>
+    <canvas id="background"></canvas>
+    <div id="navBar">
+        <h1><a href="index.html" style="all: unset; cursor: pointer;">Cryptic | CIS - 145 Project</a></h1>
+        <a href="extra_howItWorks.html">How It Works ↗</a>
+        <a href="https://github.com/Yo7X/CIS-145/tree/main/Cryptic">GitHub Repo ↗</a>
+        <a href="extra_moreProjects.html">Links ↗</a>
+    </div>
+    
+    <div id="showArea">
+        <h1>Technical documentation</h1>
+        <hr style="margin-right: 75%; margin-bottom: 25px;">
+        <h2>Intro</h2>
+        <p>
+            Encryption is an extremely important part of the modern internet standing as a major load bearing pillar of cyber security among myriad of other uses. 
+            Messages encrypted by tools such as openSSH despite the code being fully open source and readable can be so secure cracking them could take longer than the life cycle of our sun. 
+            So with no prior experience or research on how any of this works I decided one day "I can totally do that 🎉"
+        </p>
+        <br>
+        <h2>Theory Crafting</h2>
+        <p>As mentioned in the intro when starting this project I had zero idea how encryption worked I knew what is was and what is was good for but absolutely nothing about how it works on a technical level. 
+            So to try and take advantage of this lack of knowledge I tried to build something without learning how main stream encryption works to try and come up with something unique. 
+            Anyway the idea I came up with was just run the string you want to encrypt through a few snippets of code that mangle it up and call it a day. 
+            Problem is if the code is public somebody could see the steps taken and make a solver super easily since the way the massage is changed would always 
+            be the same and all you'd need to do is play them in reverse. So to solve that I came up with the idea of a key.
+             Before encrypting the message you create a key that contains a few random rules that each jumble around the message in deferent ways.
+              This way even if you know the ways a message can be shifted around you would never know the order in which it happened and the person who has the key can just play the steps
+               written on it in reverse to recover the original message.
+        </p>
+        <br>
+        <h2>Implementation</h2>
+        <p class="nomargin">
+            My approach for creating keys was to just choose random letters from the alphabet. 
+            This would allow 26 possible options for each letter of the key and we can find the amount of combinations with this equation 
+            <b>Combinations = 26<sup>key length</sup></b>.
+            Now that we know the amount of possible combinations for any key length we can calculate roughly how long it would take to 
+            guess the key by brute forcing by multiplying that number by the amount of time it takes to guess a key. 
+            This table compiles the numbers for key lengths 1 - 10 assuming a 1ms attempt time.
+        </p>
+        <table>
+            <thead>
+                <th>
+                    Key Length
+                </th>
+                <th>
+                    Possible Combinations
+                </th>
+                <th>
+                    Minutes to Crack
+                </th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>26</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>676</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>17576</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>456976</td>
+                    <td>8</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>11881376</td>
+                    <td>198</td>
+                </tr>
+            </tbody>
+        </table>
+        <table>
+            <thead>
+                <th>
+                    Key Length
+                </th>
+                <th>
+                    Possible Combinations
+                </th>
+                <th>
+                    Years to Crack
+                </th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>6</td>
+                    <td>308915776</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>8031810176</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>208827064576</td>
+                    <td>7</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>5429503678976</td>
+                    <td>172</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>141167095653376</td>
+                    <td>4476</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            
+            As you can see because it the amount of combinations scale exponentially even though we don't get over the hump of a full year until a length of eight,
+            by the time we hit ten it would last a few thousand. 
+            This math is also not very generous since the numbers are rounded and it assumes each attempt takes only one millisecond. 
+            Bumping the attempt time up to ten milliseconds tacks another forty thousand years or so onto the ten key length number. 
+            From my tests this is a bit more realistic since the brute forcer would not just have to generate keys but also run them through the decryptor 
+            against the encrypted string which makes the attack much more expensive and time consuming, but I digress.
+        </p>
+        
+        <p class="nomargin">
+            With the formation of the keys now sorted its time to build the actual encryption that enforces their use. 
+            I went ahead and got to making different scramble methods for each letter of the alphabet, but
+            turns out coming up with twenty-six different way of mixing up letters is not as easy as it sounds. 
+            I spent a lot of time just staring at my monitor thinking id shuffled things around every way possible short throwing my physical ram in the blender, 
+            Here is the list I eventually came up with and coded together in a massive buggy switch statement.
+        </p>
+        <details>
+            <summary>Original Rules</summary>
+            <ul>
+                <li>a - every tenth letter becomes !</li>
+                <li>b - double the message</li>
+                <li>c - first ten characters go to the end</li>
+                <li>d - last ten characters go to the start</li>
+                <li>e - add 20 characters of noise 5 characters in</li>
+                <li>f - flip the message</li>
+                <li>g - every third character becomes 7</li>
+                <li>h - 5 characters of noise every 6 characters</li>
+                <li>i - ten -'s in the middle</li>
+                <li>j - add a random letter every other character</li>
+                <li>k - add a random number every other character</li>
+                <li>l - every second character is separated and sent to the end</li>
+                <li>m - every first character is separated and sent to the end</li>
+                <li>n - cut the phrase in two and braid them together</li>
+                <li>o - every second letter becomes # and pushes other letters right</li>
+                <li>p - add the 5th character 10 times at the end</li>
+                <li>q - add the last character 5 times at the start</li>
+                <li>r - add 10 !'s at the start and end</li>
+                <li>s - add - every other letter</li>
+                <li>t - add 5 # in the center</li>
+                <li>u - flip the first half of the massage</li>
+                <li>v - flip the last half of the message</li>
+                <li>w - copy the first letter 10 times at the end</li>
+                <li>x - copy the last letter 10 times at the start</li>
+                <li>y - double every letter</li>
+                <li>z - triple every letter</li>
+            </ul>
+        </details>
+        <br>
+        <p>
+            I slammed through the development of each rule surprisingly quick but making them all work correctly was a
+             nightmare as each rule has to follow quite a few pieces of criteria to not break the whole system. 
+             Firstly it MUST be reversable otherwise the original message cannot be recovered, 
+             it also has to work on any length of message, account for even and odd lengths, as well as being able to be repeated multiple times.
+              Pair all that with the fact I did all my initial testing by just looking at a joined string in the console and quite a bit of edge 
+              cases and logic errors manages to slip under the radar.
+        </p>
+        <br>
+        <h2>Critical Flaws</h2>
+        <p>
+            Now that you understand how this encryption method works lets explain why it ultra sucks.
+            While theoretically four thousand years to crack isn't so bad because of how weak the actual encryption is the amount
+            of possible combinations in drastically reduced going from the nice number of 141 trillion to only a few thousand.
+            If you reconsult the handy table above you'll notice key lengths of 5 or 6  take only a few hours to brute force
+            even though the possible combinations for them reach into the millions. So this is obviously not good enough, but why do the numbers fall to drasticly?
+            There is no shortage of ways to attack this method that can strip away a good chunk of the cipher text and narrow down weather some rules have been used or not.
+            The first and most glaring of these flaws is the fact that much of the original rule set leaves clear scars on the cipher text that makes it very easy to detect
+            if it has been used.
+        </p>
+
+        <p class="nomargin">
+            By looking at the rules its very clear the letter x <i>(copy the last letter 10 times at the start)</i>
+            was used at least somehwere in this key. <br>
+            You can even deduce it was the final letter since the big train of a is not interupted.
+        </p>
+        <div class="displayBlock">
+            Original String: Radial Binding <br>
+            Key: adx <br>
+            Cipher text:<br>
+            <div>aaaaaaaaaal Bi!nding!Radia</div>
+        </div>
+        <p> </p>
+        <p class="nomargin">
+            Similarly even though the cipher text here is much more jumbled its still super obvious i was used once at some point.
+             You can also eliminate the possibility of some letters like a, s, t, o, and many more because they all have very clear tells which don't appear here.
+        </p>
+        <div class="displayBlock">
+            Original String: Radial Binding <br>
+            Key: zhi <br>
+            Cipher text:<br>
+            <div>cweizRsoskeRiaxodRiuituaxpdlnalxkumacrsesdivgbedscjmbdgueyjijaofaidlaqgiwtixoahzgfyarohohamctwpluybvjlhkoetlnhrjg wrrmq zjjkn ----------aqujuBddxtjBlhnntBadpraizzxjmiiguukivowmrnlglfpnlbngpniqgfldtatwzdismkjdvaqzaimgvaziiphyqiwykvrnsqrxrnopxwwnoedcrgvyffygykmqeg</div>
+        </div>
+        <p> </p>
+        <p>
+            Another big problem is that the original message is always embedded somewhere in the cipher text. 
+            The main idea of this method was just to add so much visual noise it cannot be deciphered but I did not account of things like capitals, 
+            punctuation, symbols, spaces, and other such characters. Being able to see these in the cipher text lets you 
+            potentially discard and confirm certain rules being used based on where they appear. 
+            Additionally since all rules are not created equal and some are much stringer than others you could just 
+            generate a terrible key and have your encoded message just immediately readable in the cipher text.
+        </p>
+
+        <p class="nomargin">
+            Here I've highlighted all the characters that make up the original string in the cipher text.
+            By looking at things such as the @ sign the capital P and quotation marks its clear the message doubled at some point meaning b was likely in the key.
+            You could also guess the string is probably a single word wrapped in quotes that started with the letter P. 
+        </p>
+        <div class="displayBlock">
+            Original String:"P@ssw0rd!!" <br>
+            Key: debhc <br>
+            Encrypted String: <br>
+            <div>k<mark>s</mark>hxmpn<mark>s</mark>kxxgl<mark>w</mark>vxieu<mark>0</mark>grwyik<mark>s</mark>jyelkqnptoyxzzyel<mark>s</mark>tkzozpiavlroqocodddmrb<mark>!</mark>gtzfv<mark>!</mark>wopfj<mark>"</mark>ktqkx<mark>"</mark>wqimt<mark>P@</mark>nmnhz<mark>sw</mark>liya<mark>s</mark>vkrug<mark>w</mark>zayfi<mark>0</mark>iiaymkkjionkchobqyhthrjltqyy<mark>s</mark>znwlijrmcwtfdovc<mark>s</mark>l<mark>!</mark>nouel<mark>!</mark>ovotk<mark>"</mark>bzarm<mark>"</mark>knjxmPiqepl<mark>@</mark>wbsn</div>
+        </div>
+        <p> </p>
+        <p class="nomargin">
+            And of course here is an example of a plain weak key vs a stronger one
+        </p>
+        <div class="comparisonBlock">
+            <div class="displayBlock">
+                Original String: "Jitters"<br>
+                Key: sJnqQ<br>
+                Encrypted String: <br>
+                <div>nnnnnnnnnnnnnnnnnnnn-tiy"-db-engJ-fk-rvmi-ha-svit-wy-"hn</div>
+            </div>
+            <div class="vsBlock">VS</div>
+            <div class="displayBlock">
+                Original String: "Jitters"<br>
+                Key: ObprW<br>
+                Encrypted String: <br>
+                <div>!!!!!!!!!!#"#J#i#t#t#e#r#s#"#"#J#i#t#t#e#r#s#"##########!!!!!!!!!!!!!!!!!!!!</div>
+            </div>
+        </div>
+        <p> </p>
+        <h2>Better keys</h2>
+        <p class="nomargin">
+            So its clear that a better approach to encrypting the massage is required that fixes the major issues currently present but before doing that I
+            revisited the way keys are built. Even though the amount of key possibilities is not really 
+            the issue in why our encrypted messages aren't so strong there is a really easy way to drastically increase the 
+            amount of possibilities that seemed like a worthwhile road stop on the way to making a better encryption method.
+            That really easy way is to just give every letter a 50% chance of being a capital. This changes the formula from <b>Combinations = 26<sup>key length</sup></b> to
+            <b>Combinations = 52<sup>key length</sup></b> adding 144 quadrillion more possibilities at a key length of 10. 
+            Since this is pretty hard to grasp without a visual aid I've created another lovely little table to illustrate just how much of an improvement this is.
+        </p>
+        <table>
+            <thead>
+                <th>Key length</th>
+                <th>With caps</th>
+                <th>Without Caps</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>5</td>
+                    <td>380204032</td>
+                    <td>11881376</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>19770609664</td>
+                    <td>308915776</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>1028071702528</td>
+                    <td>8031810176</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>53459728531456</td>
+                    <td>208827064576</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>2779905883635712</td>
+                    <td>5429503678976</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>144555105949057020</td>
+                    <td>141167095653376</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            If you want to look at it from the perspective of years, earlier we calculated it would take about four thousand years to randomly guess a key that's 
+            ten letters long. By adding capitals into the mix we extend that time to four and a half <i>million</i> years under the same circumstances. 
+            However now comes the real problem how do we enforce it.
+        </p>
+        <h2>Pushing further</h2>
+        <p class="nomargin">
+            The first order of business on making better encryption is to eliminate the original messages characters in the cipher text. 
+            This is by far the vulnerability that can be exploited for the most information as well as being the most consistent one, 
+            so we need to find a way to hide them that can only be decoded by using the key. 
+            My solution here was to take each letter of the key which corresponds to a position in the alphabet and add 
+            all those positions together to get a number. Then I change every letter in the message to the letter 
+            plus that number resulting in each string consisting of completely different letters which we can then run our normal encryption steps on.
+        </p>
+        <img src="img/ex02.jpg" alt="">
+        <p> </p>
+        <p class="nomargin">
+            The next step is to rewrite every single encryption rule to be stronger and less detectable.
+        </p>
+        <details>
+            <summary>Blender Rules</summary>
+            <ul>
+                <li>a - add a random character of noise every even character</li>
+                <li>b - add a random character of noise every odd character</li>
+                <li>c - a random character of noise replaces every fifth character</li>
+                <li>d - every first character is separated and sent to the end</li>
+                <li>e - every second character is separated and sent to the end</li>
+                <li>f - flip the message</li>
+                <li>g - flip the first half of the message</li>
+                <li>h - flip the second half of the message</li>
+                <li>i - split the message in two and braid the last into the first</li>
+                <li>j - split the message in two and braid the first into the last</li>
+                <li>k - split the message in two and flip the strings</li>
+                <li>l - create a number of characters of noise corresponding to the index of the next number in the key at the start</li>
+                <li>m - create a number of characters of noise corresponding to the index of the next number in the key at the end</li>
+                <li>n - create a number of characters of noise corresponding to the index of the previous number in the key at the start</li>
+                <li>o - create a number of characters of noise corresponding to the index of the previous number in the key at the end</li>
+                <li>p - every third character is sent to the end and flipped</li>
+                <li>q - every third character is sent to the start and flipped </li>
+                <li>r - every second character is separated flipped and returned</li>
+                <li>s - every first character is separated flipped and returned</li>
+                <li>t - switch the first and last character</li>
+                <li>u - switch the first two and last two characters</li>
+                <li>v - switch the first two and last two characters and flip them</li>
+                <li>w - bring the first third to the end or last third to the start based on if the keys cumulative number is even or odd </li>
+                <li>x - bookend the center character with one character of noise</li>
+                <li>y - bookend the massage with one character of noise</li>
+                <li>z - add a character of noise one character in and one character before the end</li>
+            </ul>
+        </details>
+        <p> </p>
+        <p>
+            You'll notice most of these rules alter only a few characters of the message in much more difficult to notice ways and any noise that's
+            added is now all random letters instead of predictable symbols. 
+            This combined with a newly disguised starting message makes figuring out what letters might be
+            in the key by looking at the cipher text much harder.
+        </p>
+        <p class="nomargin">
+        This is also where the upgraded key capability piggy backing off the same idea used for disguising the original letters if a letter in the key is capitalized
+        it will skip forward a few positions based on the other letters in the key and hit a different rule than it would normally.
+        </p>
+        <img src="img/ex01.jpg" alt="">
+        <p></p>
+        <p>
+            All of this together creates a much harder to crack cipher. Here are some comparisons between the two.
+        </p>
+        <div class="comparisonBlock">
+            <div class="displayBlock">
+                Original String: "Lasting Wound"<br>
+                Key: ZTMtRnYGqW<br>
+                Encrypted String: <br>
+                <div>oEq"i"gvzXxjyd sdwheqetrqghixpzbz</div>
+            </div>
+            <div class="vsBlock">VS</div>
+            <div class="displayBlock">
+                Original String: "Lasting Wound"<br>
+                Key: vTKEPFvRmI<br>
+                Encrypted String: <br>
+                <div>!!!!!aaaaag Wound"----"LaNBnMuQBashstin-!!!!!----------!!!!!aaaaa285679255586427lJAOmVcJEq52966!!!!!</div>
+            </div>
+        </div>
+        <br>
+        <div class="comparisonBlock">
+            <div class="displayBlock">
+                Original String: "Faded Light"<br>
+                Key: UKXyNuhxdc<br>
+                Encrypted String: <br>
+                <div>c"s rmjvPppnaflHsnym"jo</div>
+            </div>
+            <div class="vsBlock">VS</div>
+            <div class="displayBlock">
+                Original String: "Faded Light"<br>
+                Key: WrLclUZKIV<br>
+                Encrypted String: <br>
+                <div>e1e3e5"6"5"7!2!5!1!8!2!8!5!7!7!1!2!3!8!2!7"3"2"4"5"4"9t8t2t6L8L4L6d8d8d9!2!9!8!1!6!2!1!9!6!1!7!8!4!4!4"5"4"7"8"9"9"6"2"9h1h4h2i8i-----7 3 3 3a5a1a9!5!4!3!1!8!8!6!2!7!4!7!8!1!5!5"6"9"5"4"2"6"2"1"9g4g4g7d3d8d9F7F7F4!9!9!6!3!7!7!3!4!5!7!4!5!4!6!5"8"4"9"9"9"4"9"2"7i5-----</div>
+            </div>
+        </div>
+        <br>
+        <div class="comparisonBlock">
+            <div class="displayBlock">
+                Original String: "Blood in the River"<br>
+                Key: pdNtxBcGKu<br>
+                Encrypted String: <br>
+                <div>q"kyott pwC "obbpc giqbzcmmzG</div>
+            </div>
+            <div class="vsBlock">VS</div>
+            <div class="displayBlock">
+                Original String: "Blood in the River"<br>
+                Key: UQaQWgFtWc<br>
+                Encrypted String: <br>
+                <div>"7""7"r7e!7vi7R 7eh7t"7B!7lo7o-----d7 i7n 7"!7""7""7""7""7"!7""7""7""7""7""7""""""""""""7""7""7"</div>
+            </div>
+        </div>
+        <p></p>
+        <h2>Theoretical key space vs actual key space</h2>
+        <p>
+            As you may have deduced from the title of this section I never managed to solve the problem of collapsing key space.
+            Even in this largely improved method multiple different keys can yield the same results. I'm not entirely sure how often 
+            keys overlap and don't have time to run the math on it but it seems to be not super common. Id guess this shrinks the key pool 
+            considerably but since keys have so many more combinations now the encryption should last at least a while under brute forcing. 
+            Its not the only problem still kicking around due to time constraints notably things like punctuation and symbols still remain undisguised 
+            because I just didn't have the time to implement a more robust system.
+        </p>
+        <h2>Conclusion</h2>
+        <p>
+            All and all I'm pretty happy with what I managed to come up with in just a couple weeks. 
+            I do with id ordered how I built this project differently since I built all the ui and formatting first the scope of what I was trying to do outgrew it a little bit.
+        </p>
+    </div>
+</body>
+</html>
